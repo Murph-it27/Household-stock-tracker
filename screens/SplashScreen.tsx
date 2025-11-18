@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import * as SplashScreen from 'expo-splash-screen';
@@ -40,7 +40,8 @@ const SplashScreenComponent: React.FC = () => {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.backgroundColor }]}>
-      <Text style={[styles.text, { color: theme.textColor }]}>Household Stock Tracker</Text>
+      <Image source={require('../assets/splash-icon.png')} style={styles.logo} />
+      <Text style={[styles.text, { color: theme.textColor }]}></Text>
     </View>
   );
 };
@@ -50,6 +51,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  logo: {
+    width: 400,
+    height: 400,
+    marginBottom: 20,
+    resizeMode: 'contain',
   },
   text: {
     fontSize: 24,

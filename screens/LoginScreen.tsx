@@ -5,16 +5,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { login } from '../services/authService';
 import { useTheme } from '../contexts/ThemeContext';
 
-type RootStackParamList = {
-  SplashScreen: undefined;
-  LoginScreen: undefined;
-  SignupScreen: undefined;
-  ForgotPasswordScreen: undefined;
-  HomeScreen: undefined;
-  AddItemScreen: { item?: any };
-  ReportsScreen: undefined;
-  ProfileScreen: undefined;
-};
+import { RootStackParamList } from '../App';
 
 type LoginScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'LoginScreen'>;
 
@@ -35,7 +26,7 @@ const LoginScreen: React.FC = () => {
     }
     try {
       await login(email, password);
-      navigation.replace('HomeScreen');
+      navigation.replace('MainTabs');
     } catch (error: any) {
       Alert.alert('Login Failed', error.message);
     }

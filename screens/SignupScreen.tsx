@@ -5,16 +5,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { signup } from '../services/authService';
 import { useTheme } from '../contexts/ThemeContext';
 
-type RootStackParamList = {
-  SplashScreen: undefined;
-  LoginScreen: undefined;
-  SignupScreen: undefined;
-  ForgotPasswordScreen: undefined;
-  HomeScreen: undefined;
-  AddItemScreen: { item?: any };
-  ReportsScreen: undefined;
-  ProfileScreen: undefined;
-};
+import { RootStackParamList } from '../App';
 
 type SignupScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'SignupScreen'>;
 
@@ -40,7 +31,7 @@ const SignupScreen: React.FC = () => {
     try {
       await signup(email, password);
       Alert.alert('Success', 'Account created successfully');
-      navigation.replace('LoginScreen');
+      navigation.replace('MainTabs');
     } catch (error: any) {
       Alert.alert('Signup Failed', error.message);
     }
